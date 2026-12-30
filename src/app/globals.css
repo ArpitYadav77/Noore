@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf7ef;
+  --color-cream: #f3eadb;
+  --color-sand: #e6d8c1;
+  --color-gold: #c5a05a;
+  --color-bronze: #83601f;
+  --color-burgundy: #5b1226;
+  --color-burgundy-deep: #430b1a;
+  --color-charcoal: #28221f;
+  --color-stone: #6b615a;
+  --color-sage: #7f8d74;
+  --font-display: var(--font-gilda), "Tiro Devanagari Hindi", Georgia, serif;
+  --font-sans: var(--font-mukta), var(--font-mukta-deva), system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(67 11 26 / 0.06), 0 14px 34px -14px rgb(67 11 26 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(67 11 26 / 0.08), 0 34px 60px -24px rgb(67 11 26 / 0.45);
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory font-sans text-[17px] leading-relaxed text-charcoal antialiased; }
+  h1, h2, h3 { @apply font-display font-normal text-balance; }
+  p { text-wrap: pretty; }
+  fieldset { min-width: 0; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-sand) transparent; }
+  button, [role="button"], summary, label, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-burgundy); outline-offset: 3px; border-radius: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+  ::selection { background: var(--color-gold); color: var(--color-burgundy-deep); }
+  dialog::backdrop { background: rgb(40 14 20 / 0.72); }
+}
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8; }
+  .btn, .btn-primary, .btn-quiet, .btn-gold { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[16px] font-medium leading-none whitespace-nowrap transition-colors duration-200 disabled:opacity-45; }
+  .btn-primary { @apply bg-burgundy text-ivory hover:bg-burgundy-deep; }
+  .btn-quiet { @apply border border-burgundy/30 text-burgundy hover:border-burgundy hover:bg-burgundy/5; }
+  .btn-gold { @apply bg-gold text-burgundy-deep hover:bg-[#d4b26f]; }
+  .field { @apply w-full rounded-lg border border-sand bg-white px-3.5 py-2.5 text-[16px] text-charcoal transition-colors placeholder:text-stone/60 hover:border-gold focus:border-burgundy focus:outline-2 focus:outline-offset-0 focus:outline-burgundy/25; }
+  .link { @apply text-burgundy underline decoration-gold decoration-1 underline-offset-4 hover:decoration-burgundy; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Cards that lean towards the pointer. */
+.tilt { perspective: 900px; }
+.tilt-face { position: relative; height: 100%; border-radius: 10px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt-face { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .tilt:hover .tilt-face { transition-duration: 0.12s; }
+  .tilt-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgb(255 236 196 / 0.34), transparent 46%); }
+  .tilt:hover .tilt-face::after { opacity: 1; }
+}

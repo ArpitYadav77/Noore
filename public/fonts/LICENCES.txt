@@ -1,0 +1,28 @@
+Fonts bundled with this project (via Fontsource)
+
+Gilda Display: OFL-1.1
+Mukta: OFL-1.1
+Cinzel: OFL-1.1
+Cinzel Decorative: OFL-1.1
+Cormorant Garamond: OFL-1.1
+Great Vibes: OFL-1.1
+Rozha One: OFL-1.1
+Italiana: OFL-1.1
+Jost: OFL-1.1
+Marcellus: OFL-1.1
+Yeseva One: OFL-1.1
+Josefin Sans: OFL-1.1
+Parisienne: OFL-1.1
+Quicksand: OFL-1.1
+Bodoni Moda: OFL-1.1
+Syne: OFL-1.1
+Pinyon Script: OFL-1.1
+IM Fell English: OFL-1.1
+Tiro Devanagari Hindi: OFL-1.1
+Yatra One: OFL-1.1
+Playfair Display: OFL-1.1
+Poiret One: OFL-1.1
+Oswald: OFL-1.1
+Allura: OFL-1.1
+Forum: OFL-1.1
+Philosopher: OFL-1.1
